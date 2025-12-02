@@ -1,0 +1,41 @@
+{
+  "name": "careerbox-api",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch -r tsconfig-paths/register src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.build.json && tsc-alias",
+    "type-check": "tsc --noEmit",
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "lint": "biome lint --write",
+    "check": "biome check",
+    "check:fix": "biome check --write",
+    "prepare": "husky",
+    "test": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "lint-staged": {
+    "*.{ts,json,md,js}": [
+      "biome check"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.20.0",
+  "devDependencies": {
+    "@biomejs/biome": "2.3.8",
+    "@types/node": "^24.10.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "tsc-alias": "^1.8.16",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
