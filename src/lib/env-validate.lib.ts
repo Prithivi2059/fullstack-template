@@ -3,6 +3,7 @@
 // sec=======================================================
 
 import type { z } from "zod";
+import APIError from "./api-error.lib.js";
 
 // fn------------------------------------------------------
 // fn:validate() — Desc:{ Validates data against a Zod schema }
@@ -20,7 +21,10 @@ const validate = <T extends z.ZodTypeAny>(schema: T, data: unknown) => {
     }));
 
     // Err: Throw a detailed error
-    throw new Error(`Environment validation error: ${JSON.stringify(issues)}`);
+    throw new APIError(404, "Environment Validation Error", {
+      type: "ValidationError",
+      details: issues,
+    });
   }
 
   // Info: Return the validated data
