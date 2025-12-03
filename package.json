@@ -38,6 +38,7 @@
     "@types/morgan": "^1.9.10",
     "@types/multer": "^2.0.0",
     "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "4.0.14",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "tsc-alias": "^1.8.16",
