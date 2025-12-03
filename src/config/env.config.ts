@@ -6,6 +6,9 @@ import { envSchema } from "@/validator/env.validator.js";
 
 const envConfig = {
   PORT: process.env.PORT,
+  NODE_ENV: process.env.NODE_ENV,
+  LOG_LEVEL: process.env.LOG_LEVEL,
+  LOG_DIR: process.env.LOG_DIR,
 };
 
 const config = validate(envSchema, envConfig);
