@@ -9,6 +9,7 @@ const envConfig = {
   NODE_ENV: process.env.NODE_ENV,
   LOG_LEVEL: process.env.LOG_LEVEL,
   LOG_DIR: process.env.LOG_DIR,
+  CORS_ORIGINS: process.env.CORS_ORIGINS,
 };
 
 const config = validate(envSchema, envConfig);

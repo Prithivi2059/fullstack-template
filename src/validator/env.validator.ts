@@ -15,6 +15,15 @@ export const envSchema = z.object({
     .enum(["error", "warn", "info", "http", "verbose", "debug", "silly"])
     .default("debug"),
   LOG_DIR: z.string().default("logs"),
+  CORS_ORIGINS: z
+    .string()
+    .default("http://localhost:3000")
+    .transform((val) =>
+      val
+        .split(",")
+        .map((origin) => origin.trim().toLowerCase())
+        .filter((origin) => origin.length > 0)
+    ),
 });
 
 // ------------------------------------------------------
