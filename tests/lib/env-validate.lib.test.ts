@@ -1,5 +1,5 @@
 //sec ===============================================================
-//sec:🔹 Env Validation Test - Tests for Environment Variable Validation
+//sec:🔹 Env Validation Lib Test - Tests for Environment Variable Validation
 //sec ===============================================================
 
 import { describe, expect, it } from "vitest";

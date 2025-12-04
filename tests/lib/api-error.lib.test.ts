@@ -1,5 +1,5 @@
 //sec ===============================================================
-//sec:🔹 API Error Test - Tests for the APIError class
+//sec:🔹 API Error Lib Test - Tests for the APIError class
 //sec ===============================================================
 
 import { describe, expect, it } from "vitest";

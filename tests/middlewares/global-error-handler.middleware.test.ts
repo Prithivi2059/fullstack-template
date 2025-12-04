@@ -1,5 +1,5 @@
 //sec ===============================================================
-//sec:🔹 Global Error Handler Test - Tests for global error handling middleware
+//sec:🔹 Global Error Handler Middleware Test - Tests for global error handling middleware
 //sec ===============================================================
 
 import type { NextFunction, Request, Response } from "express";
