@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import APIError from "../../src/lib/api-error.lib";
 
 //test -----------------------------------------------------------------
-//test:APIError Lib — Desc:Tests for the APIError class
+//test:APIError Lib Test — Desc:Tests for the APIError class
 //test -----------------------------------------------------------------
 describe("APIError Lib Tests, class:APIError", () => {
   it("should create an APIError instance with default values", () => {

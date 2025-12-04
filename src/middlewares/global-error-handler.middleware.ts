@@ -43,27 +43,6 @@ const globalErrorHandlerMiddleware = (
         ],
       }
     );
-  } else if (err instanceof JsonWebTokenError) {
-    // Error: Logging the JWT error
-    logger.error("JWT Error occurred", {
-      label: "GlobalErrorHandlerMiddleware",
-      error: err.message,
-    });
-
-    // Error: Creating a custom APIError for JWT errors
-    customError = new APIError(
-      401,
-      "Authentication failed. Invalid token. Please log in again.",
-      {
-        type: "JsonWebTokenError",
-        details: [
-          {
-            field: "token",
-            message: "The provided token is invalid.",
-          },
-        ],
-      }
-    );
   } else if (err instanceof NotBeforeError) {
     // Error: Logging the Not Before error
     logger.error("JWT Not Before Error occurred", {
@@ -81,6 +60,27 @@ const globalErrorHandlerMiddleware = (
           {
             field: "token",
             message: "The provided token is not yet active.",
+          },
+        ],
+      }
+    );
+  } else if (err instanceof JsonWebTokenError) {
+    // Error: Logging the JWT error
+    logger.error("JWT Error occurred", {
+      label: "GlobalErrorHandlerMiddleware",
+      error: err.message,
+    });
+
+    // Error: Creating a custom APIError for JWT errors
+    customError = new APIError(
+      401,
+      "Authentication failed. Invalid token. Please log in again.",
+      {
+        type: "JsonWebTokenError",
+        details: [
+          {
+            field: "token",
+            message: "The provided token is invalid.",
           },
         ],
       }
