@@ -13,6 +13,11 @@ declare global {
   };
 
   type APIErrorType = string | APIErrorInfo;
+
+  type TokenPayload = {
+    userId: string;
+    role: "user";
+  };
 }
 
 export {};
