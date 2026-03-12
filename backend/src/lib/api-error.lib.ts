@@ -2,13 +2,13 @@
 //sec:🔹 APIError Lib - Custom Error Class for API Errors
 //sec ===============================================================
 
-import type { Errorresponse } from "@/types/index.js";
+import type { Errorresponse } from "@/types/index.js"
 
 export default class APIError extends Error {
-  public readonly statusCode: number;
-  public readonly isOperational: boolean;
-  public readonly success: boolean;
-  public error?: Errorresponse | undefined;
+  public readonly statusCode: number
+  public readonly isOperational: boolean
+  public readonly success: boolean
+  public error?: Errorresponse | undefined
 
   constructor(
     statusCode: number = 500,
@@ -17,16 +17,16 @@ export default class APIError extends Error {
     error?: Errorresponse | undefined,
     stack?: string,
   ) {
-    super(message);
-    this.name = this.constructor.name;
-    this.statusCode = statusCode;
-    this.success = false;
-    this.isOperational = isOperational;
-    this.error = error;
+    super(message)
+    this.name = this.constructor.name
+    this.statusCode = statusCode
+    this.success = false
+    this.isOperational = isOperational
+    this.error = error
     if (stack) {
-      this.stack = stack;
+      this.stack = stack
     } else {
-      Error.captureStackTrace(this, this.constructor);
+      Error.captureStackTrace(this, this.constructor)
     }
   }
 }

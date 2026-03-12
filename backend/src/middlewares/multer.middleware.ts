@@ -1,9 +1,9 @@
-import multer from "multer";
-import type { RequestHandler } from "express";
-import APIError from "@/lib/api-error.lib.js";
-import logger from "@/lib/logger.lib.js";
+import type { RequestHandler } from "express"
+import multer from "multer"
+import APIError from "@/lib/api-error.lib.js"
+import logger from "@/lib/logger.lib.js"
 
-const storage = multer.memoryStorage(); // Store files in memory as Buffer objects
+const storage = multer.memoryStorage() // Store files in memory as Buffer objects
 
 const fileFilter = (
   _req: Express.Request,
@@ -17,7 +17,7 @@ const fileFilter = (
     "image/png",
     "image/gif",
     "image/webp",
-  ];
+  ]
 
   // Check if the uploaded file's MIME type is in the allowed list
   if (!allowedMimeTypes.includes(file.mimetype)) {
@@ -25,7 +25,7 @@ const fileFilter = (
     logger.warn("Invalid file type uploaded", {
       label: "MulterMiddleware",
       fileType: file.mimetype,
-    });
+    })
 
     // Return an error for invalid file type
     return cb(
@@ -43,12 +43,12 @@ const fileFilter = (
           ],
         },
       ),
-    );
+    )
   }
 
   // Accept the file if it passes the MIME type check
-  cb(null, true);
-};
+  cb(null, true)
+}
 
 const upload = multer({
   storage, // Use memory storage
@@ -56,18 +56,18 @@ const upload = multer({
   limits: {
     fileSize: 5 * 1024 * 1024, // 5 MB file size limit
   },
-});
+})
 
 export const uploadSingle = (fieldName: string): RequestHandler =>
-  upload.single(fieldName);
+  upload.single(fieldName)
 
 export const uploadArray = (
   fieldName: string,
   maxCount: number,
-): RequestHandler => upload.array(fieldName, maxCount);
+): RequestHandler => upload.array(fieldName, maxCount)
 
 export const uploadFields = (
   fields: { name: string; maxCount: number }[],
-): RequestHandler => upload.fields(fields);
+): RequestHandler => upload.fields(fields)
 
-export default upload;
+export default upload

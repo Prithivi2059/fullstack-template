@@ -1,11 +1,10 @@
-import { Router } from "express";
-import { type Request, type Response, type NextFunction } from "express";
-import mongoose from "mongoose";
-import { successResponse } from "@/utils/success-response.util.js";
+import { type NextFunction, type Request, type Response, Router } from "express"
+import mongoose from "mongoose"
+import { successResponse } from "@/utils/success-response.util.js"
 
-const router: Router = Router();
+const router: Router = Router()
 
-router.get("/", (req: Request, res: Response, next: NextFunction) => {
+router.get("/", (_req: Request, res: Response, next: NextFunction) => {
   try {
     successResponse(res, 200, "Lumina API is running successfully", {
       appName: "Lumina",
@@ -13,16 +12,16 @@ router.get("/", (req: Request, res: Response, next: NextFunction) => {
       timestamp: new Date().toISOString(),
       version: process.env.APP_VERSION || "1.0.0",
       env: process.env.NODE_ENV || "development",
-    });
+    })
   } catch (error) {
-    next(error);
+    next(error)
   }
-});
+})
 
-router.get("/health", (req: Request, res: Response, next: NextFunction) => {
+router.get("/health", (_req: Request, res: Response, next: NextFunction) => {
   try {
     const dbState =
-      mongoose.connection.readyState === 1 ? "Connected" : "Disconnected";
+      mongoose.connection.readyState === 1 ? "Connected" : "Disconnected"
     successResponse(res, 200, "Health check successful", {
       status: "ok",
       service: "Lumina API",
@@ -30,19 +29,19 @@ router.get("/health", (req: Request, res: Response, next: NextFunction) => {
       database: dbState,
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
-      memoryUsage: process.memoryUsage().heapUsed / 1024 / 1024 + " MB",
-    });
+      memoryUsage: `${process.memoryUsage().heapUsed / 1024 / 1024} MB`,
+    })
   } catch (error) {
-    next(error);
+    next(error)
   }
-});
+})
 
 router.get("*", (_req: Request, res: Response, next: NextFunction) => {
   try {
-    successResponse(res, 404, "Route not found");
+    successResponse(res, 404, "Route not found")
   } catch (error) {
-    next(error);
+    next(error)
   }
-});
+})
 
-export default router;
+export default router

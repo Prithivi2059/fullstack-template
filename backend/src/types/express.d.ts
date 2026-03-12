@@ -1,15 +1,13 @@
-import type { RateLimitInfo } from "express-rate-limit";
+import type { RateLimitInfo } from "express-rate-limit"
 
 declare global {
   namespace Express {
     interface Request {
-      rateLimit?: RateLimitInfo;
+      rateLimit?: RateLimitInfo
       user?: {
-        userId: string;
-        role: Roles;
-      };
+        userId: string
+        role: Roles
+      }
     }
   }
 }
-
-export {};

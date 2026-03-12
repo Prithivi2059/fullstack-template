@@ -12,11 +12,8 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "client/**/*.{js,ts,tsx,jsx,json,css,md}": [
-      "pnpm run lint:client"
-    ],
-    "server/**/*.{js,ts,json,css,md}": [
-      "pnpm run lint:server"
+    "backend/**/*.{js,ts,json,md}": [
+      "pnpm --dir backend check:fix"
     ]
   },
   "keywords": [],

@@ -3,15 +3,21 @@
   "vcs": {
     "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": true
+    "useIgnoreFile": false
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!!**/dist", "!!**/node_modules", "!!**/.vscode"]
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!!**/node_modules",
+      "!!**/.vscode",
+      "!!**/coverage"
+    ]
   },
   "formatter": {
     "enabled": true,
-    "includes": ["src/**/.ts"],
+    "includes": ["src/**/*.ts"],
     "indentStyle": "space",
     "bracketSpacing": true,
     "indentWidth": 2,

@@ -1,41 +1,41 @@
-import APIError from "@/lib/api-error.lib.js";
-import { verifyToken } from "@/lib/jwt.lib.js";
-import logger from "@/lib/logger.lib.js";
-import cookie from "@/lib/cookie.lib.js";
-import type { Request, Response, NextFunction } from "express";
-import type { Payload, Roles } from "@/types/index.js";
+import type { NextFunction, Request, Response } from "express"
+import APIError from "@/lib/api-error.lib.js"
+import cookie from "@/lib/cookie.lib.js"
+import { verifyToken } from "@/lib/jwt.lib.js"
+import logger from "@/lib/logger.lib.js"
+import type { Payload, Roles } from "@/types/index.js"
 
 export const authenticateMiddleware = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  const token = req.cookies?.token;
+  const token = req.cookies?.token
 
   if (!token) {
     logger.error("Authentication failed: No token provided", {
       label: "Authentication_Middleware",
-    });
-    return next(new APIError(401, "Authentication failed: No token provided"));
+    })
+    return next(new APIError(401, "Authentication failed: No token provided"))
   }
 
-  let decode: Payload;
+  let decode: Payload
 
   try {
-    decode = verifyToken(token) as Payload;
+    decode = verifyToken(token) as Payload
   } catch (error) {
-    cookie.clear(res, "token");
-    return next(error);
+    cookie.clear(res, "token")
+    return next(error)
   }
 
   if (!decode.userId || !decode.email) {
     logger.error("Authentication failed: Invalid token payload", {
       label: "Authentication_Middleware",
-    });
-    cookie.clear(res, "token");
+    })
+    cookie.clear(res, "token")
     return next(
       new APIError(401, "Authentication failed: Invalid token payload"),
-    );
+    )
   }
 
   //   const user = await User.findById(decode.userId).lean();
@@ -63,21 +63,21 @@ export const authenticateMiddleware = async (
   //     userId: String(user._id),
   //     role: user.role,
   //   };
-  next();
-};
+  next()
+}
 
 export const authorizeMiddleware = (roles: Roles[]) => {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user) {
       logger.error("Authorization failed: No user information in request", {
         label: "Authorization_Middleware",
-      });
+      })
       return next(
         new APIError(
           403,
           "Authorization failed: No user information in request",
         ),
-      );
+      )
     }
 
     if (!roles.includes(req.user.role)) {
@@ -86,12 +86,12 @@ export const authorizeMiddleware = (roles: Roles[]) => {
         userId: req.user.userId,
         userRole: req.user.role,
         requiredRoles: roles,
-      });
+      })
       return next(
         new APIError(403, "Authorization failed: User role not authorized"),
-      );
+      )
     }
 
-    next();
-  };
-};
+    next()
+  }
+}
