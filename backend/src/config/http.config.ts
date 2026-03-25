@@ -21,8 +21,8 @@ const httpConfig = () => ({
   BAD_GATEWAY: 502,
   SERVICE_UNAVAILABLE: 503,
   GATEWAY_TIMEOUT: 504,
-});
+})
 
-export const HTTP_STATUS = httpConfig();
+export const HTTP_STATUS = httpConfig()
 
-export type HttpStatusType = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS];
+export type HttpStatusType = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS]
